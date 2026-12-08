@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tangbing.github.io/filter-notes/sitemap.xml
