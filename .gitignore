@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+dist/
+*.zip
+.env
+.env.*
+.wrangler/
+node_modules/
+ops/monthly.csv

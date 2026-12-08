@@ -1,0 +1,20 @@
+{
+  "amazon_tracking_id": "",
+  "products": {
+    "standard-paper": {
+      "label": "Standard paper filters",
+      "manufacturer": "https://aeropress.com/products/micro-filters",
+      "amazon_url": "", "verified_asin": "", "verified_on": ""
+    },
+    "xl-paper": {
+      "label": "XL paper filters",
+      "manufacturer": "https://aeropress.com/products/aeropress-xl-paper-micro-filters",
+      "amazon_url": "", "verified_asin": "", "verified_on": ""
+    },
+    "standard-steel": {
+      "label": "Standard stainless steel filter",
+      "manufacturer": "https://aeropress.com/products/aeropress-stainless-steel-reusable-filter?variant=43099168768243",
+      "amazon_url": "", "verified_asin": "", "verified_on": ""
+    }
+  }
+}
