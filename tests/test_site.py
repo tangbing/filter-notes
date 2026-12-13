@@ -64,6 +64,14 @@ class Site(unittest.TestCase):
                 self.assertEqual(build(self.out,self.c),{'standard-paper'})
                 self.assertIn('Check fit on AeroPress: XL paper filters',self.html('fit'))
                 p[key]=orig
+    def test_google_ownership_file(self):
+        build(self.out,self.c,'https://tangbing.github.io/filter-notes/')
+        proof = self.out/'google6e8ff49423274063.html'
+        self.assertEqual(proof.read_text().strip(), 'google-site-verification: '+proof.name)
+        self.assertNotIn(proof.name,(self.out/'sitemap.xml').read_text())
+        build(self.out,self.c,'https://example.org')
+        self.assertFalse(proof.exists())
+
     def test_github_search_targets(self):
         base='https://tangbing.github.io/filter-notes'
         build(self.out,self.c,base)

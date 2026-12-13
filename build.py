@@ -83,6 +83,12 @@ def build(out, config, base='', verify=''):
 
     out.mkdir(parents=True, exist_ok=True)
     shutil.copytree(ROOT/'assets', out/'assets', dirs_exist_ok=True)
+    # Keep the ownership file out of the sitemap and off unrelated hosts.
+    proof = ROOT/'config/google6e8ff49423274063.html'
+    if base == 'https://tangbing.github.io/filter-notes':
+        shutil.copyfile(proof, out/proof.name)
+    else:
+        (out/proof.name).unlink(missing_ok=True)
     paths = {key: '/' + key + suffix for key in (*PAGES, 'editorial')}
     paths['index'] = '/'
 

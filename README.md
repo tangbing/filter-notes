@@ -7,7 +7,7 @@
 
 ## 如何判断这次改版有没有用
 
-在 [Google Search Console](https://search.google.com/search-console/) 新增 URL 前缀资源 `https://tangbing.github.io/filter-notes/`，不要选择整个 github.io。选择 HTML 标签方式，将验证标记的 content 值作为 GSC_VERIFICATION 环境变量，与上述 SITE_ORIGIN 同时设置，重建并发布；以后部署保留此标记。验证后提交 [sitemap.xml](https://tangbing.github.io/filter-notes/sitemap.xml)，用“网址检查”查看文章是否收录。项目子目录的 robots.txt 不是全域爬虫规则，别把它当作已提交站点地图的凭证。
+[Google Search Console](https://search.google.com/search-console/) 使用网址前缀资源 `https://tangbing.github.io/filter-notes/`，只覆盖本项目。该地址使用 Google 提供的 HTML 文件验证。请保留 config 下的 Google 验证文件；按上文设置 SITE_ORIGIN 后，构建会原样复制到站点顶层，不写入站点地图。更换域名需在新域名单独验证。通过验证后在“站点地图”提交 [sitemap.xml](https://tangbing.github.io/filter-notes/sitemap.xml)，用“网址检查”逐篇确认收录状态。项目子目录的 robots.txt 不是全域爬虫规则，别把它当作已提交站点地图的凭证。
 
 以下是根据公开提问和厂家支持资料整理的**待验证问题**，不是本站已有流量数据。对比时选择网页搜索、美国、相同时间长度，比较各页实际查询词、展示、点击和点击率。发布后先检查收录；有足够数据再对照连续两个 28 天窗口。见 [Google 网站表现报告](https://support.google.com/webmasters/answer/7576553)。
 
