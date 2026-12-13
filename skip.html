@@ -1,13 +1,77 @@
 <!doctype html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do You Need an AeroPress Metal Filter? Three Reasons to Skip It | Filter Notes</title><meta name="description" content="Keep your paper, skip an unwanted chore, or catch a size mismatch before checkout."><link rel="canonical" href="https://tangbing.github.io/filter-notes/skip.html"><link rel="stylesheet" href="assets/style.css"></head><body>
-<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Primary"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Filter Notes</a><div class="links"><a href="index.html#guides">Guides</a><a href="editorial.html">Our method</a></div></nav></header>
-<main id="main" class="article"><a class="crumb" href="index.html#guides">All guides</a><article><span class="tag">Buying advice</span><h1>Do You Need an AeroPress Metal Filter? Three Reasons to Skip It</h1><span class="meta">Manufacturer sources checked · December 8, 2026</span><p class="answer"><strong>If your paper-filter coffee tastes right and you still have a stack of filters, keep brewing.</strong> A reusable disc changes the cup and the cleanup. It is not a required upgrade.</p>
-<h2>You like your cup and have paper left</h2>
-<p>What problem would the new filter solve? If the answer is “none,” use the sheets you have. According to <a href="https://aeropress.com/pages/faq">AeroPress’s filter FAQ</a>, paper holds back more oils while steel lets more through. That difference is a reason to switch only if you actually want it. Revisit the decision when your stack is nearly empty.</p>
-<h2>You do not want another part to clean</h2>
-<p>Imagine your usual cleanup, not your ideal one. With paper you can discard the sheet along with the grounds. With steel you need to keep the disc out of the bin and clean it for the next brew. If that is a chore you already know you will skip, stick with your current setup.</p>
-<h2>You own an XL but the listing says Standard</h2>
-<p>Stop at the selected size, even if the photo looks like your filter. A Standard steel disc is not the match for Original XL or Clear XL. Check the <a href="fit.html#xl">XL row in the fit guide</a> before looking for any replacement. If you have a Go Plus instead, it is in the Standard family; the similar names are exactly why a model check matters.</p>
-<aside class="note"><strong>The no-purchase test</strong><p>Can you make tomorrow’s coffee the way you like it with what you already own? If yes, close the listing. A new filter can wait.</p></aside>
-</article><aside class="related"><strong>Related decisions</strong><a href="fit.html">Which size fits?</a><a href="compare.html">Paper or steel?</a></aside></main><footer><div class="wrap"><p>Filter Notes · Independent coffee gear guides</p><a href="editorial.html">Editorial policy &amp; disclosure</a></div></footer></body></html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is an AeroPress Metal Filter Worth It? Cost Calculator | Filter Notes</title>
+<meta name="description" content="Enter your paper pack price, metal disc cost and weekly brews to see when a reusable AeroPress filter breaks even and when to keep using paper.">
+<link rel="canonical" href="https://tangbing.github.io/filter-notes/skip.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is an AeroPress metal filter worth it?", "description": "Enter your paper pack price, metal disc cost and weekly brews to see when a reusable AeroPress filter breaks even and when to keep using paper.", "mainEntityOfPage": "https://tangbing.github.io/filter-notes/skip.html", "inLanguage": "en-US", "author": {"@type": "Organization", "name": "Filter Notes", "url": "https://tangbing.github.io/filter-notes/editorial.html"}, "dateModified": "2026-12-13"}</script>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Filter Notes</a>
+    <div class="links"><a href="fit.html">Size chart</a><a href="compare.html">Paper vs. metal</a><a href="skip.html#calculator" aria-current="page">Calculator</a><a href="aeropress-dripping.html">Drip fixes</a></div>
+  </nav>
+</header>
+<main id="main" class="article">
+  <article>
+    <div class="kicker"><a href="index.html#guides">All guides</a><span>Cost calculator</span></div>
+    <h1>Is an AeroPress metal filter worth it?</h1>
+    <div class="meta"><a href="editorial.html">Filter Notes</a> · Checked <time datetime="2026-12-13">Dec 13, 2026</time></div>
+    <p class="answer"><strong>If you brew once a day, saving a few cents per filter can take more than a year to pay for steel.</strong> At an example price of $9 for 300 sheets, a $15 disc replaces 500 sheets’ worth of paper. At two brews per weekend, that’s nearly five years.</p>
+
+<h2 id="calculator">When does a metal filter pay for itself?</h2>
+<p>Use the price of a refill you would actually buy, in the right <a href="fit.html#chart">size for your brewer</a>. Count brews, not mugs: one press split between two people still uses one sheet.</p>
+<form class="calculator" id="cost" hidden>
+  <fieldset>
+    <legend>Compare your own costs</legend>
+    <p>Example values, not store prices. Changes stay in your browser.</p>
+    <div class="fields">
+      <label>Paper pack ($)<input required name="paper" type="number" inputmode="decimal" value="9" step=".01" min=".01" max="9999"></label>
+      <label>Sheets per pack<input required name="sheets" type="number" inputmode="numeric" value="300" min="1" max="10000"></label>
+      <label>Metal disc ($)<input required name="metal" type="number" inputmode="decimal" value="15" step=".01" min=".01" max="9999"></label>
+      <label>Brews per week<input required name="weekly" type="number" inputmode="numeric" value="7" min="1" max="500"></label>
+      <label>Sheets you have left<input required name="stock" type="number" inputmode="numeric" value="0" min="0" max="100000"></label>
+      <button type="reset">Reset example</button>
+    </div>
+  </fieldset>
+  <div class="result" role="status" aria-live="polite" aria-atomic="true">
+    <strong id="break-even"></strong>
+    <p id="timing"></p>
+    <p id="cash"></p>
+  </div>
+</form>
+<p><strong>The math:</strong> divide the pack price by its sheet count. Then divide the metal price by that cost per sheet and round up to the next whole brew. In our example, $9 ÷ 300 = $0.03 per sheet, and $15 ÷ $0.03 = 500 brews.</p>
+<table>
+  <caption>Time to replace $15 worth of paper at 3¢ per brew, starting with no sheets left</caption>
+  <thead><tr><th scope="col">Routine</th><th scope="col">Brews per week</th><th scope="col">Time to 500 brews</th></tr></thead>
+  <tbody>
+    <tr><td>Weekends only</td><td>2</td><td>250 weeks</td></tr>
+    <tr><td>Every morning</td><td>7</td><td>About 72 weeks</td></tr>
+    <tr><td>Twice a day</td><td>14</td><td>About 36 weeks</td></tr>
+  </tbody>
+</table>
+
+<h2 id="packs">Why does the calculator show two different brew counts?</h2>
+<p><strong>One counts sheets used. The other counts money leaving your wallet.</strong> Imagine you have no filters left. You pay $9 for your first 300 sheets. For brew 301 you need a second pack. You’ve now spent $18, more than the $15 disc, but you still have 299 unused sheets. You won’t actually use $15 worth of paper until brew 500.</p>
+<p>The estimate assumes you use up what you own first, then replace one new sheet per brew with the same disc. It excludes cleaning, loss and replacement costs. If you keep using paper with the metal disc, you aren’t avoiding those sheets at all.</p>
+
+<h2 id="wait">Three reasons to keep using paper</h2>
+<ul>
+  <li><strong>You already like the taste.</strong> A metal disc lets more oils and fines through. If it’s the clean finish you enjoy, compare <a href="compare.html#sediment">what settles in each cup</a> before switching.</li>
+  <li><strong>You’re trying to fix a fast drip.</strong> <a href="https://help.aeropress.com/en-US/water-is-flowing-too-fast-through-my-aeropress-metal-filter-143078">Steel is more porous than paper</a>. <a href="aeropress-dripping.html">Check the grounds and pour</a> before buying anything.</li>
+  <li><strong>You already have a drawer full of filters.</strong> With 140 sheets left and seven brews a week, your next refill is 20 weeks away. Revisit the price when you’re close to running out.</li>
+</ul>
+<p>Finally, don’t price a Standard disc against XL refills. If the brewer says Original XL or Clear XL, <a href="fit.html#xl">check the XL options</a>. And if the extra cleanup would leave steel sitting in a drawer, the number of sheets it replaces is zero.</p>
+
+  </article>
+  <aside class="related"><h2>More AeroPress guides</h2><a href="fit.html">Which AeroPress filter size do I need?</a><a href="compare.html">AeroPress paper vs. metal filters: what changes in the cup?</a><a href="aeropress-dripping.html">Why is my AeroPress dripping before I press?</a></aside>
+</main>
+<footer><div class="wrap"><p>Filter Notes · Independent coffee guides</p>
+<a href="editorial.html">Our method &amp; disclosure</a></div></footer>
+</body>
+</html>
