@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from datetime import date
 from xml.etree.ElementTree import parse
-from build import build, ROOT, DISC
+from build import build, ROOT, DISC, PAGES, MODELS, CHECKED
 
 class Doc(HTMLParser):
     def __init__(self,s):
@@ -25,7 +25,7 @@ class Site(unittest.TestCase):
         self.c['products'][k].update(amazon_url='https://www.amazon.com/test/dp/B000000001/ref=abc?tag=example-20',verified_asin='B000000001',verified_on=date.today().isoformat())
     def test_links_assets_fragments_off(self):
         self.assertEqual(build(self.out,self.c),set())
-        pages=list(self.out.glob('*.html')); self.assertEqual(len(pages),5)
+        pages=list(self.out.glob('*.html')); self.assertEqual(len(pages),6)
         for p in pages:
             html=p.read_text()
             self.assertNotIn('amazon.com',html); self.assertNotIn(DISC,html); self.assertNotIn('{{',html)
@@ -64,9 +64,45 @@ class Site(unittest.TestCase):
                 self.assertEqual(build(self.out,self.c),{'standard-paper'})
                 self.assertIn('Check fit on AeroPress: XL paper filters',self.html('fit'))
                 p[key]=orig
+    def test_github_search_targets(self):
+        base='https://tangbing.github.io/filter-notes'
+        build(self.out,self.c,base)
+        sitemap=parse(self.out/'sitemap.xml')
+        found={item.findtext('{*}loc'): item.findtext('{*}lastmod') for item in sitemap.getroot()}
+        self.assertEqual(len(found),6)
+        titles=set()
+        for key in ('index', *PAGES, 'editorial'):
+            html=self.html(key)
+            url=base+('/' if key=='index' else '/'+key+'.html')
+            self.assertIn(url,found)
+            self.assertIn(f'<link rel="canonical" href="{url}">',html)
+            titles.add(re.search(r'<title>(.*?)</title>',html)[1])
+            if key in PAGES:
+                self.assertEqual(found[url],CHECKED)
+                data=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html)[1])
+                self.assertEqual(data['mainEntityOfPage'],url)
+                self.assertEqual(data['headline'],re.search(r'<h1>(.*?)</h1>',html)[1])
+                self.assertEqual(data['dateModified'],CHECKED)
+                self.assertIn('https://',html.split('<article>')[1].split('</article>')[0])
+        self.assertEqual(len(titles),6)
+
+    def test_static_answers_and_interactive_tools(self):
+        build(self.out,self.c)
+        home=self.html('index')
+        self.assertEqual(set(MODELS),{'Original','Clear','Steel','Go','Go Plus','Premium','Original XL','Clear XL'})
+        for name in MODELS:
+            size='xl' if name.endswith(' XL') else 'standard'
+            self.assertIn(f'<option value="{size}">{name}</option>',home)
+        self.assertIn('href="fit.html#chart"',home)
+        self.assertIn('id="cost"',self.html('skip'))
+        self.assertIn('500 brews',self.html('skip'))
+        self.assertIn('4–6 mL',self.html('aeropress-dripping'))
+        self.assertIn('id="test"',self.html('compare'))
+        self.assertNotIn('data-product=',self.html('aeropress-dripping'))
+
     def test_production_seo_and_preview_rebuild(self):
         build(self.out,self.c,'https://example.org','test-token')
-        self.assertEqual(len(parse(self.out/'sitemap.xml').getroot()),5)
+        self.assertEqual(len(parse(self.out/'sitemap.xml').getroot()),6)
         self.assertIn('https://example.org/sitemap.xml',(self.out/'robots.txt').read_text())
         self.assertIn('google-site-verification',self.html('index'))
         build(self.out,self.c)

@@ -1,0 +1,28 @@
+<main id="main" class="wrap">
+  <section class="hero">
+    <div>
+      <span class="tag">Independent coffee guides</span>
+      <h1>Which AeroPress<br>filter fits?</h1>
+      <div id="finder" hidden>
+        <label for="brewer">Your AeroPress model</label>
+        <select id="brewer">
+          <option value="">Choose a brewer</option>
+          {{models}}
+        </select>
+      </div>
+      <div class="size-answer" aria-live="polite" aria-atomic="true">
+        <strong id="size-result">Check the full model name</strong>
+        <p id="fit-note">Go Plus takes Standard. Original XL and Clear XL take XL.</p>
+        <a id="fit-link" href="fit.html#chart">See the full size chart</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <img src="assets/brewer.svg" width="480" height="384" alt="Exploded view showing the filter disc between the AeroPress chamber and the perforated cap">
+      <figcaption>Filter placement · Illustration not to scale</figcaption>
+    </figure>
+  </section>
+  <section class="guides" id="guides">
+    <h2>AeroPress filter guides</h2>
+    <div class="cards">{{cards}}</div>
+  </section>
+</main>

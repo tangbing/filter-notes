@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="384" viewBox="0 0 480 384" fill="none">
+  <title>Where the AeroPress filter goes</title>
+  <defs>
+    <pattern id="hatch" width="5" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0H5" stroke="#14435c" stroke-width="1" opacity=".34"/></pattern>
+    <pattern id="holes" width="11" height="6" patternUnits="userSpaceOnUse"><ellipse cx="3" cy="2" rx="2.1" ry="1" fill="#c3d8dd"/><ellipse cx="8.5" cy="5" rx="2.1" ry="1" fill="#c3d8dd"/></pattern>
+    <pattern id="paper" width="13" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><path d="M2 1l3 1m0 5 2-1m3-3h2" stroke="#b25431" opacity=".6" stroke-width="1"/></pattern>
+  </defs>
+  <g stroke="#6288a0" stroke-dasharray="4 5"><path d="M141 196v136m149-136v136M215 14v353"/></g>
+  <g stroke="#143954" stroke-width="2" stroke-linejoin="round">
+    <path fill="#2d5369" d="M100 169l12-10 38-13h133l39 12 10 11v14l-19 14-50 12h-96l-51-12-16-12z"/>
+    <path fill="#d1e6e9" d="M100 169l14-13 44-10h117l40 10 17 13-18 13-51 12h-96l-49-11z"/>
+    <path fill="#e2eef1" d="M139 55q1-19 76-20 76 0 77 20v108c-1 29-153 29-153 0z"/>
+    <path fill="#a1c3cc" stroke="none" d="M141 59q10 13 40 15v106q-41-5-40-18zm142 7 7-6v102q-1 8-19 13V72z"/>
+    <path fill="url(#hatch)" stroke="none" d="M141 60q8 9 21 12v103q-17-5-21-12zM268 74l22-11v98q-3 11-22 15z"/>
+    <ellipse cx="215.5" cy="55" rx="76.5" ry="21" fill="#eff6f6"/>
+    <ellipse cx="215.5" cy="55" rx="67.5" ry="15" fill="#7fa5b3"/>
+    <path d="M154 61q61-20 123 0" stroke-width="1.1"/>
+    <g stroke-width="1.3"><path d="M158 78v79m14-74v83m98-87v83"/><path stroke="#fff" stroke-width="5" d="M188 84v84M258 82v78"/><path stroke-width="2.6" d="M213 98h20m-20 17h12m-12 17h20m-20 17h12"/></g>
+    <path fill="#618695" d="M139 207q72 20 153 0v9q-76 24-153 0z"/>
+    <path fill="#3b586a" d="M139 206v-16q78 17 153 0v16q-76 22-153 0z"/>
+    <ellipse cx="216" cy="259" rx="74" ry="18" fill="#dd6c38" stroke="#a94b20"/>
+    <ellipse cx="216" cy="256" rx="74" ry="18" fill="#ffdfad" stroke="#a94b20"/>
+    <ellipse cx="216" cy="256" rx="72" ry="17" fill="url(#paper)" stroke="none"/>
+    <path fill="#173c53" d="M130 316q0-21 86-22t86 22v23c0 31-172 31-172 0z"/>
+    <path d="M139 327v16m10-13v18m12-16v19m13-17v20m14-18v20m14-19v20m14-19v20m14-21v20m14-21v20m14-22v19m13-21v18m12-20v17m10-20v15" stroke="#89adbb" stroke-width="3"/>
+    <ellipse cx="216" cy="315" rx="86" ry="22" fill="#8cabb7"/>
+    <ellipse cx="216" cy="315" rx="75" ry="17" fill="#183c53"/>
+    <ellipse cx="216" cy="318" rx="70" ry="13" fill="url(#holes)" stroke="none"/>
+  </g>
+  <g stroke="#174463" stroke-width="1.5"><path d="M278 101h42l17-19h29M154 330H95l-14-15H42"/><path stroke="#a94b20" d="M276 256h39l21-24h81"/></g>
+  <g fill="#143954"><circle cx="278" cy="101" r="3.7"/><circle cx="154" cy="330" r="3.7"/><circle cx="276" cy="256" r="3.7" fill="#a94b20"/></g>
+  <g fill="#143954" font-family="system-ui, sans-serif" font-size="17" font-weight="600"><text x="337" y="72">Chamber</text><text x="335" y="221" fill="#973b14">Filter disc</text><text x="40" y="304">Cap</text></g>
+</svg>
